@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#050505"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>COMMAND</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn" onclick="openModal('COMMAND','Master Yourself. Build Your Future. COMMAND is a daily practice for motivation, reflection, flow, and the 17 Path.')">☰</button>
+    <img src="command_logo.png" class="top-logo" alt="COMMAND"/>
+    <button class="icon-btn" onclick="resetToday()">↺</button>
+  </header>
+
+  <main id="home" class="screen active">
+    <section class="hero-card">
+      <div class="hero-light"></div>
+      <img src="command_logo.png" class="hero-logo" alt="COMMAND crest"/>
+      <p class="kicker">COMMAND • THE 17 PATH</p>
+      <h1>MASTER YOURSELF.<br/>BUILD YOUR FUTURE.</h1>
+      <p class="hero-sub">One message. One moment. One step forward.</p>
+    </section>
+
+    <section class="command-card">
+      <p class="kicker">TODAY'S COMMAND</p>
+      <h2 id="homeCommand">Become the person your future requires.</h2>
+      <p id="homeThought">The next decision matters more than the last mistake.</p>
+      <div class="three-actions">
+        <button onclick="newHomeCommand()">New</button>
+        <button onclick="favoriteCurrentCommand()">Save</button>
+        <button onclick="shareCurrentCommand()">Share</button>
+      </div>
+    </section>
+
+    <section class="widget-center-card">
+      <p class="kicker">LOCK SCREEN HERO</p>
+      <h2>Transform your lock screen.<br/>Transform your mindset.</h2>
+      <div class="widget-row">
+        <div class="lock-preview small-widget"><img src="command_logo.png" alt=""/><span>MASTER YOURSELF.</span></div>
+        <div class="lock-preview medium-widget"><img src="command_logo.png" alt=""/><span>STAY ON THE PATH.</span><small>Build Your Future.</small></div>
+      </div>
+      <button onclick="showScreen('widgets')">Open Widget Center</button>
+    </section>
+
+    <section class="daily-grid">
+      <button onclick="showScreen('reflect')"><b>Reflect</b><span id="reflectStatus">Today's reflection</span></button>
+      <button onclick="showScreen('flow')"><b>Flow</b><span id="flowStatus">60-second reset</span></button>
+      <button onclick="showScreen('journal')"><b>Journal</b><span id="journalStatus">Write one truth</span></button>
+      <button onclick="showScreen('path')"><b>Path</b><span>Practice the 17 Path</span></button>
+    </section>
+
+    <section class="progress-slab">
+      <div class="ring" id="ritualRing"><span id="ritualPercent">0%</span><small>today</small></div>
+      <div>
+        <p class="kicker">DAILY PRACTICE</p>
+        <h3>Progress without pressure.</h3>
+        <p>Reflect. Reset. Write. One honest step is enough to move forward.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="reflect" class="screen">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>REFLECT</p><button onclick="nextReflection()">→</button></div>
+    <section class="category-tabs" id="reflectionTabs"></section>
+    <section class="deep-card">
+      <p class="kicker" id="reflectionCategory"></p>
+      <h2 id="reflectionTitle"></h2>
+      <p id="reflectionBody"></p>
+      <div class="practice-box"><b>Practice</b><ul id="reflectionPractice"></ul></div>
+      <div class="prompt-box"><b>Prompt</b><p id="reflectionPrompt"></p></div>
+      <h3 class="gold-line" id="reflectionCommand"></h3>
+      <div class="two-actions"><button onclick="completeReflection()">Complete</button><button onclick="favoriteCurrentReflection()">Save</button></div>
+    </section>
+  </main>
+
+  <main id="flow" class="screen">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>FLOW</p><button onclick="nextMeditation()">→</button></div>
+    <section class="category-tabs" id="meditationTabs"></section>
+    <section class="deep-card">
+      <p class="kicker" id="meditationCategory"></p>
+      <h2 id="meditationTitle"></h2>
+      <p id="meditationOpening"></p>
+      <div class="timer-box">
+        <div class="breath-orb" id="breathOrb">Breathe</div>
+        <p id="timerText">60 seconds</p>
+        <button onclick="startMeditationTimer()">Start Flow Reset</button>
+      </div>
+      <div class="practice-box"><b>Guided Prompts</b><ul id="meditationPrompts"></ul></div>
+      <h3 class="gold-line" id="meditationAffirmation"></h3>
+      <div class="two-actions"><button onclick="completeMeditation()">Complete</button><button onclick="favoriteCurrentMeditation()">Save</button></div>
+    </section>
+  </main>
+
+  <main id="journal" class="screen">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>JOURNAL</p><button onclick="clearJournalConfirm()">⌫</button></div>
+    <section class="deep-card">
+      <p class="kicker">WRITE ONE TRUTH</p>
+      <div class="journal-prompts" id="journalPromptButtons"></div>
+      <textarea id="journalText" placeholder="What did I learn about myself today?"></textarea>
+      <button onclick="saveJournal()">Save Entry</button>
+    </section>
+    <section class="archive-card">
+      <p class="kicker">RECENT ENTRIES</p>
+      <div id="entries"></div>
+    </section>
+  </main>
+
+  <main id="path" class="screen">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>THE 17 PATH</p><button onclick="nextLevel()">→</button></div>
+    <section class="path-card">
+      <p class="kicker">CURRENT PRACTICE</p>
+      <div class="path-symbol" id="levelNumber">1</div>
+      <h2 id="levelTitle"></h2>
+      <p id="levelText"></p>
+      <div class="practice-box"><b>Practice</b><ul id="levelPractice"></ul></div>
+      <button onclick="completeLevel()">Complete Practice</button>
+    </section>
+    <section class="deep-card">
+      <p class="kicker">SHADOW CHECK</p>
+      <h2 id="shadowPrompt"></h2>
+      <button onclick="newShadow()">New Prompt</button>
+    </section>
+  </main>
+
+  <main id="wisdom" class="screen">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>WISDOM</p><button onclick="shuffleWisdom()">↻</button></div>
+    <section class="deep-card wisdom-main">
+      <p class="kicker">QUOTE OF THE MOMENT</p>
+      <h2 id="wisdomMain"></h2>
+      <div class="two-actions"><button onclick="shuffleWisdom()">New</button><button onclick="favoriteCurrentWisdom()">Save</button></div>
+    </section>
+    <section class="category-tabs" id="wisdomTabs"></section>
+    <section class="archive-card">
+      <p class="kicker">SAVED FAVORITES</p>
+      <div id="favoritesArchive"></div>
+    </section>
+  </main>
+
+  <main id="widgets" class="screen lock-screen-page">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>LOCK SCREEN</p><button onclick="generateLockSet()">↻</button></div>
+
+    <section class="lock-hero-card">
+      <p class="kicker">COMMAND STUDIO</p>
+      <h2>Configure the moment.</h2>
+      <p>A luxury lock-screen experience for morning, midday, and evening. Generate the set. Save the wallpaper. Carry COMMAND with you.</p>
+      <div class="rotation-strip">
+        <div><b>6:00 AM</b><span>Morning</span></div>
+        <div><b>12:00 PM</b><span>Midday</span></div>
+        <div><b>8:00 PM</b><span>Evening</span></div>
+      </div>
+    </section>
+
+    <section class="studio-card">
+      <div class="studio-head">
+        <div>
+          <p class="kicker">COMMAND CONFIGURATOR</p>
+          <h2 id="studioTitle">Morning Command</h2>
+          <p id="studioSubtitle">Protect your energy before the day owns your attention.</p>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-speaker"></div>
+        <canvas id="wallpaperCanvas" width="1290" height="2796"></canvas>
+      </div>
+
+      <div class="period-tabs">
+        <button class="period-btn active-period" data-slot="morning" onclick="selectLock('morning')">Morning</button>
+        <button class="period-btn" data-slot="midday" onclick="selectLock('midday')">Midday</button>
+        <button class="period-btn" data-slot="evening" onclick="selectLock('evening')">Evening</button>
+      </div>
+
+      <div class="style-tabs">
+        <button class="style-btn active-style" data-style="obsidian" onclick="selectWallpaperStyle('obsidian')">Obsidian</button>
+        <button class="style-btn" data-style="crimson" onclick="selectWallpaperStyle('crimson')">Crimson</button>
+        <button class="style-btn" data-style="gold" onclick="selectWallpaperStyle('gold')">Gold</button>
+      </div>
+
+      <div class="two-actions">
+        <button onclick="generateLockSet()">Generate New</button>
+        <button onclick="downloadWallpaper()">Save Wallpaper</button>
+      </div>
+      <button class="secondary" onclick="downloadAllWallpapers()">Save Full Daily Set</button>
+      <p class="hint">iOS does not allow a web app to change the Lock Screen automatically. COMMAND can generate the wallpapers now; native widget auto-updates require the iOS widget extension later.</p>
+    </section>
+
+    <section class="widget-preview-card">
+      <p class="kicker">WIDGET PREVIEW</p>
+      <div class="widget-luxury"><img src="command_logo.png" alt=""/><b id="widgetPreviewText">PROTECT YOUR ENERGY.</b><span>COMMAND • Master Yourself. Build Your Future.</span></div>
+    </section>
+  </main>
+
+  <main id="paths" class="screen">
+    <div class="page-head"><button onclick="showScreen('more')">‹</button><p>PATHS</p><button onclick="restorePurchases()">↻</button></div>
+    <section class="deep-card paths-page">
+      <p class="kicker">COMMAND PATHS</p>
+      <h2>Choose the depth of your practice.</h2>
+      <div class="tier-grid">
+        <div class="tier-card"><p>Foundation</p><h3>$0</h3><span>included</span><button onclick="activateFoundationPath()">Current</button></div>
+        <div class="tier-card"><p>Flow Path</p><h3>$4.99</h3><span>/month</span><button onclick="purchasePath('command_flow_monthly')">Start</button></div>
+        <div class="tier-card"><p>Mastery</p><h3>$39</h3><span>/year</span><button onclick="purchasePath('command_mastery_yearly')">Start</button></div>
+        <div class="tier-card featured"><p>Founder</p><h3>$79</h3><span>lifetime</span><button onclick="purchasePath('command_founder_lifetime')">Unlock</button></div>
+      </div>
+      <div class="purchase-status-card"><p id="purchaseStatus">Foundation Path active.</p><button onclick="restorePurchases()">Restore Purchases</button></div>
+    </section>
+  </main>
+
+  <main id="more" class="screen">
+    <div class="page-head"><button onclick="showScreen('home')">‹</button><p>MORE</p><button onclick="openSupportEmail()">@</button></div>
+    <section class="deep-card">
+      <img src="command_logo.png" class="more-logo" alt="COMMAND"/>
+      <p class="kicker">COMMAND • THE 17 PATH</p>
+      <h2>Master Yourself.<br/>Build Your Future.</h2>
+      <div class="more-list">
+        <button onclick="showScreen('widgets')">Widget Center</button>
+        <button onclick="showScreen('paths')">COMMAND Paths</button>
+        <button onclick="showScreen('legal')">Legal / Privacy / Terms</button>
+        <a href="https://www.instagram.com/the17.path" target="_blank" rel="noopener">Instagram — @the17.path</a>
+        <a href="https://x.com/the17path" target="_blank" rel="noopener">X — @the17path</a>
+        <button onclick="openSupportEmail()">Support — commandappofficial@gmail.com</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="legal" class="screen">
+    <div class="page-head"><button onclick="showScreen('more')">‹</button><p>LEGAL</p><button onclick="openSupportEmail()">@</button></div>
+    <section class="archive-card"><p class="kicker">Support</p><h2>Contact COMMAND</h2><p>commandappofficial@gmail.com</p><button onclick="openSupportEmail()">Email Support</button></section>
+    <section class="archive-card"><p class="kicker">Legal Disclaimer</p><h2>Guidance for reflection, not professional care.</h2><p>COMMAND is intended for educational, informational, motivational, and personal development purposes only. It is not medical, psychological, psychiatric, therapeutic, legal, financial, or emergency advice.</p><p>If you are experiencing a crisis, medical emergency, thoughts of self-harm, or thoughts of harming others, contact local emergency services or a qualified professional immediately.</p><p>Your choices, actions, interpretations, and outcomes remain your responsibility.</p></section>
+    <section class="archive-card"><p class="kicker">Privacy Policy</p><h2>Privacy Policy</h2><p>COMMAND stores journal entries, favorites, and practice progress locally on your device unless future cloud features are added and clearly disclosed. Purchases are processed by Apple through In‑App Purchase.</p></section>
+    <section class="archive-card"><p class="kicker">Terms of Service</p><h2>Terms of Service</h2><p>By using COMMAND, you agree to use it as a personal reflection, flow, journaling, leadership, and growth tool. COMMAND does not guarantee personal, professional, financial, emotional, or health outcomes. Subscriptions and purchases are managed through your Apple ID.</p></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav active" onclick="showScreen('home')"><span>⌂</span>Command</button>
+    <button class="nav" onclick="showScreen('reflect')"><span>†</span>Reflect</button>
+    <button class="nav" onclick="showScreen('flow')"><span>◎</span>Flow</button>
+    <button class="nav" onclick="showScreen('widgets')"><span>▣</span>Lock</button>
+    <button class="nav" onclick="showScreen('path')"><span>17</span>Path</button>
+    <button class="nav" onclick="showScreen('more')"><span>⋯</span>More</button>
+  </nav>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalBody"></p>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

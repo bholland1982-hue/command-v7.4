@@ -1,0 +1,15 @@
+{
+  "name": "COMMAND",
+  "short_name": "COMMAND",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "command_logo.png",
+      "sizes": "900x900",
+      "type": "image/png"
+    }
+  ]
+}
